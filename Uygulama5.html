@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sadece Fonksiyonlar</title>
+</head>
+<body>
+
+    <h1>Sayı İşlemleri</h1>
+    <p>Bir butona tıklayarak başlayın. Sistem sizden 10 sayı isteyecektir.</p>
+
+    <div>
+        <button onclick="a()">En Büyük</button>
+        <button onclick="b()">En Küçük</button>
+        <button onclick="c()">Ortalama</button>
+        <button onclick="d()">Çift Sayılar</button>
+        <button onclick="e()">Tek Sayılar</button>
+    </div>
+
+    <hr>
+    
+    <div id="s"></div>
+
+    <script>
+        let m = null; 
+
+        function h() {
+            if (m !== null && m.length === 10) {
+                return m; 
+            }
+
+            const t = 10;
+            const temp = [];
+            
+            for (let i = 0; i < t; i++) {
+                let r;
+                while (true) {
+                    r = prompt(`${i + 1}. Sayıyı Giriniz (${t}):`);
+                    if (r === null) { 
+                        document.getElementById('s').innerHTML = 'İptal edildi.';
+                        m = null; 
+                        return null;
+                    }
+                    const sayi = Number(r.trim());
+                    if (!isNaN(sayi) && r.trim() !== "") {
+                        temp.push(sayi);
+                        break;
+                    } else {
+                        alert("Hatalı giriş.");
+                    }
+                }
+            }
+            m = temp; 
+            return m;
+        }
+
+        function j(l) {
+            document.getElementById('s').innerHTML = l;
+        }
+
+        function a() {
+            const m = h();
+            if (m === null) return;
+            j(`En Büyük: ${Math.max(...m)}`);
+        }
+
+        function b() {
+            const m = h();
+            if (m === null) return;
+            j(`En Küçük: ${Math.min(...m)}`);
+        }
+
+        function c() {
+            const m = h();
+            if (m === null) return;
+            const t = m.reduce((k, s) => k + s, 0);
+            const o = t / m.length;
+            j(`Ortalama: ${o.toFixed(2)}`);
+        }
+
+        function d() {
+            const m = h();
+            if (m === null) return;
+            const cift = m.filter(s => s % 2 === 0);
+            j(`Çiftler: ${cift.join(', ')}`);
+        }
+
+        function e() {
+            const m = h();
+            if (m === null) return;
+            const tek = m.filter(s => s % 2 !== 0);
+            j(`Tekler: ${tek.join(', ')}`);
+        }
+    </script>
+
+</body>
+</html>
